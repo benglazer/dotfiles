@@ -5,6 +5,7 @@ Dotfiles and machine setup for Ubuntu Linux and macOS, managed with [GNU Stow](h
 # Installation
 
 For the not-so-faint-of-heart:
+
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/benglazer/dotfiles/refs/heads/main/bootstrap.sh)"
 ```
