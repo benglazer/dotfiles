@@ -1,5 +1,10 @@
 #!/bin/bash
 
+if command -v subl &> /dev/null; then
+    echo "sublime-text is already installed."
+    exit 0
+fi
+
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
     sudo apt-get install -y apt-transport-https
 
