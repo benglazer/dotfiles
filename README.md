@@ -7,27 +7,18 @@ For the not-so-faint-of-heart:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/benglazer/dotfiles/refs/heads/main/bootstrap.sh)"
 ```
 
-## Example folder structure
+## Folder Structure
+
+The repository relies on GNU `stow` to manage dotfiles. Config files are grouped by their corresponding application.
 
 ```
 dotfiles/
-├── common/
-│   ├── gitconfig
-│   ├── vimrc
-│   └── tmux.conf
-├── mac/
-│   ├── Brewfile
-│   ├── bashrc_mac
-│   └── mac_specific_script.sh
-├── unix/
-│   ├── apt_sources.list
-│   ├── bashrc_unix
-│   └── unix_specific_script.sh
-├── .bashrc
-├── .zshrc
-├── bootstrap.sh
-├── playbook.yml
-├── requirements.yml
+├── bash/               # Bash-specific settings
+├── git/                # Git configurations
+├── installers/         # Optional sub-scripts (Node, Python, MacOS settings)
+├── vim/                # Vim configurations
+├── zsh/                # Zsh-specific settings
+├── bootstrap.sh        # The main installation script
 └── README.md
 ```
 
