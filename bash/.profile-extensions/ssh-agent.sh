@@ -6,6 +6,7 @@ SSH_ENV="${HOME}/.ssh/ssh-agent-env"
 
 function start_agent {
     echo -n "Initializing new SSH agent... "
+    mkdir -p -m0700 "${HOME}/.ssh"
     /usr/bin/ssh-agent | sed '/^echo/d' > "${SSH_ENV}"
     echo succeeded
     chmod 600 "${SSH_ENV}"
