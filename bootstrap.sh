@@ -10,13 +10,7 @@ IFS=$'\n\t'
 REPO_URL="https://github.com/benglazer/dotfiles.git"
 DOTFILES_DIR="${HOME}/.dotfiles"
 DOTFILES_BACKUP="${HOME}/.dotfiles-backup"
-STOW_TARGETS=()
-for d in */; do
-    dir_name="${d%/}"
-    if [[ "$dir_name" != "installers" && ! "$dir_name" == .* ]]; then
-        STOW_TARGETS+=("$dir_name")
-    fi
-done
+
 
 # Ensure the script is run as a normal user, not root
 if [ "$(id -u)" = "0" ]; then
@@ -95,6 +89,16 @@ main() {
     pushd . > /dev/null
     install_dependencies
     clone_dotfiles_repo
+
+    # Dynamically determine stow targets after cloning
+    STOW_TARGETS=()
+    for d in "${DOTFILES_DIR}"/*/; do
+        dir_name=$(basename "$d")
+        if [[ "$dir_name" != "installers" && ! "$dir_name" == .* && "$dir_name" != "*" ]]; then
+            STOW_TARGETS+=("$dir_name")
+        fi
+    done
+
     backup_existing_dotfiles
     install_dotfiles
     install_default_packages
