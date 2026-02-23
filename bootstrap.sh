@@ -10,8 +10,13 @@ IFS=$'\n\t'
 REPO_URL="https://github.com/benglazer/dotfiles.git"
 DOTFILES_DIR="${HOME}/.dotfiles"
 DOTFILES_BACKUP="${HOME}/.dotfiles-backup"
-STOW_TARGETS=(bash git vim zsh)
-
+STOW_TARGETS=()
+for d in */; do
+    dir_name="${d%/}"
+    if [[ "$dir_name" != "installers" && ! "$dir_name" == .* ]]; then
+        STOW_TARGETS+=("$dir_name")
+    fi
+done
 
 # Ensure the script is run as a normal user, not root
 if [ "$(id -u)" = "0" ]; then
