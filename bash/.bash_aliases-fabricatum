@@ -1,0 +1,9 @@
+# Fabricatum Issues
+alias {issues,i}="makli -C /Users/ben/dev/fabricatum/issues cli --human"
+alias ready="issues search --ready"
+alias issuesweb="makli -C /Users/ben/dev/fabricatum/issues/ web"
+
+# Fabricatum Workforce
+alias {workforce,wf}="makli -C /Users/ben/dev/fabricatum/workforce/ cli"
+alias slackbot="makli -C /Users/ben/dev/fabricatum/workforce/ slack"
+
