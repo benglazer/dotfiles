@@ -22,6 +22,14 @@ dotfiles/
 └── README.md
 ```
 
+## Installer scripts
+
+Scripts in `installers/` should be safe to rerun and should use the platform's normal package manager whenever possible.
+
+For apt-managed software, the standard behavior is install-or-upgrade: configure the official package source if needed, run `apt update`, and run `apt install -y ...` for the desired packages. This keeps first-time setup and later maintenance on the same path without introducing separate manual upgrade steps.
+
+Avoid one-off installer scripts, manually downloaded packages, or convenience scripts when an official apt repository is available. Use those only when there is no package-manager-supported path or when a package explicitly requires it.
+
 
 ## Testing in Docker
 
