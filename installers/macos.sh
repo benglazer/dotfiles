@@ -6,15 +6,28 @@
 
 # First, execute these steps manually:
 # 1. Complete the regular MacOS install process.
-# 2. Open Preferences —> Time Machine -> Options. Check the boxes next to:
-#     - Back up while on battery power and
-#     - Exclude system files and applications
-# 3. Complete an initial backup.
-# 4. Complete manual config steps
-#   a. Set Caps Lock to Control
-#   b. Enable zoom using Control + two-finger swipe up/down
-#   c. Enable dictation
-# 5. Open Terminal.app and install dotfiles via bootstrap.sh.
+# 2. Save initial state of defaults. From Terminal:
+
+defaults read > defaults.orig.txt  # backup defaults
+
+# 3. Set up time machine and backup.
+# Open Preferences —> Time Machine -> Options. Check the boxes next to:
+# - Back up while on battery power and
+# - Exclude system files and applications
+# 4. Set Keyboard repeat rate. Preferences -> Keyboard -> Key repeat rate / Delay until repeat
+# 5. Complete manual config steps
+#   a. Set Caps Lock to Control ("Customize modifier keys" in System Settings)
+#   b. Enable zoom using Control + two-finger swipe up/down (Accessibility -> Zoom -> Use scroll gesture with modifier keys to zoom)
+	# possible to automate? test defaults below:
+    #     defaults write "com.apple.universalaccess" closeViewScrollWheelToggle 1
+	# Advanced -> Zoomed images moves -> Continuously with pointer
+	#     defaults write "com.apple.universalaccess" closeViewPanningMode 0
+	# Advanced -> Smooth images -> off
+	#     defaults write "com.apple.universalaccess" closeViewSmoothImages 0
+#   c. Enable dictation, set to double Fn
+# 6. trackpad
+	# Tracking speed -> fast
+# 7. Open Terminal.app and install dotfiles via bootstrap.sh.
 
 ### Backup defaults
 
@@ -23,11 +36,6 @@ defaults read > defaults.orig.txt  # backup defaults
 ### Keyboard
 
 # May need to reboot before the following are in effect. Not sure why.
-
-# fast keyboard repeat rate (2 is lowest setting in UI)
-defaults write "Apple Global Domain" KeyRepeat 2
-# low delay before repeat starts (15 is lowest setting in UI)
-defaults write "Apple Global Domain" InitialKeyRepeat 15
 # tab to navigate between controls
 defaults write "Apple Global Domain" AppleKeyboardUIMode 2
 # disable spell check
@@ -42,11 +50,9 @@ defaults write "Apple Global Domain" NSAutomaticDashSubstitutionEnabled 0
 
 ### Trackpad
 
-# fast trackpad
-defaults write "Apple Global Domain" com.apple.trackpad.scaling 3
 # tap-to-click
 defaults write "com.apple.AppleMultitouchTrackpad" Clicking 1
-# enable Exposé swipe down gesture
+# enable Exposé swipe down with three fingers
 defaults write "com.apple.dock" showAppExposeGestureEnabled 1
 # swipe between full-screen spaces with four fingers
 defaults write "com.apple.AppleMultitouchTrackpad" TrackpadThreeFingerHorizSwipeGesture 0
@@ -57,6 +63,8 @@ defaults write "com.apple.driver.AppleBluetoothMultitouch.trackpad" TrackpadThre
 # disable Notification Center gesture (two-finger swipe left from right edge)
 defaults write "com.apple.AppleMultitouchTrackpad" TrackpadTwoFingerFromRightEdgeSwipeGesture 0
 defaults write "com.apple.driver.AppleBluetoothMultitouch.trackpad" TrackpadTwoFingerFromRightEdgeSwipeGesture 0
+# disable Launchpad gesture
+defaults write "com.apple.dock" showLaunchpadGestureEnabled 0
 
 ### Dock
 
@@ -87,6 +95,8 @@ defaults write "com.apple.finder" FXDefaultSearchScope SCcf
 defaults write "com.apple.finder" AppleShowAllFiles 1
 # show path bar
 defaults write "com.apple.finder" ShowPathbar 0
+# new Finder windows show home
+defaults write "com.apple.finder" NewWindowTarget "PfHm"
 
 # doesn't seem to work:
 # # default to list view
