@@ -5,7 +5,10 @@ IFS=$'\n\t'
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
   # via https://docs.docker.com/engine/install/ubuntu/
 
-  # Uninstall any conflicting packages that may have been provided unofficially
+  # Uninstall any conflicting packages that may have been provided unofficially.
+  # Word-splitting is intentional here: each package name must become a
+  # separate argument to `apt remove`, so the command substitution is unquoted.
+  # shellcheck disable=SC2046
   sudo apt remove -y $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc | cut -f1)
 
   # Add Docker's official GPG key

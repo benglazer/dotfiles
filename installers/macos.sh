@@ -34,7 +34,7 @@ IFS=$'\n\t'
 
 # Save the original state of defaults once; never overwrite an existing backup
 if [ ! -f "${HOME}/defaults.orig.txt" ]; then
-    defaults read > "${HOME}/defaults.orig.txt"
+  defaults read >"${HOME}/defaults.orig.txt"
 fi
 
 ### Keyboard
