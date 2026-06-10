@@ -1,4 +1,6 @@
-# README.md
+# dotfiles
+
+Dotfiles and machine setup for Ubuntu Linux and macOS, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 # Installation
 
@@ -7,20 +9,26 @@ For the not-so-faint-of-heart:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/benglazer/dotfiles/refs/heads/main/bootstrap.sh)"
 ```
 
-## Folder Structure
-
-The repository relies on GNU `stow` to manage dotfiles. Config files are grouped by their corresponding application.
+## Folder structure
 
 ```
 dotfiles/
-├── bash/               # Bash-specific settings
-├── git/                # Git configurations
-├── installers/         # Optional sub-scripts (Node, Python, MacOS settings)
-├── vim/                # Vim configurations
-├── zsh/                # Zsh-specific settings
-├── bootstrap.sh        # The main installation script
+├── bash/        # stow package: .bashrc, .profile, aliases, extensions
+├── git/         # stow package: .gitconfig, global .gitignore
+├── vim/         # stow package: .vimrc
+├── zsh/         # stow package: .zshrc, .zprofile, .p10k.zsh
+├── installers/  # optional per-tool installers, Brewfile, apt package list
+├── bootstrap.sh # one-shot machine setup: deps, stow, default packages
+├── Dockerfile*  # Ubuntu images for testing the bootstrap
 └── README.md
 ```
+
+Top-level directories other than `installers/` are stow packages: their contents
+are symlinked into `$HOME` by `bootstrap.sh` (via `stow`).
+
+Machine-specific shell config (tool-appended PATH entries, etc.) belongs in
+`~/.profile.local`, which is sourced by `.profile` when present and is not
+tracked in this repo.
 
 ## Installer scripts
 

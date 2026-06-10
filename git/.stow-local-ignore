@@ -1,0 +1,3 @@
+# Intentionally (almost) empty: this file overrides stow's default ignore
+# list, which would otherwise skip .gitignore and prevent it from being
+# symlinked into $HOME.

@@ -20,7 +20,7 @@ USER testuser
 WORKDIR /home/testuser
 
 # Run the dotfiles bootstrap script
-RUN curl -L https://raw.githubusercontent.com/benglazer/dotfiles/master/bootstrap.sh | bash
+RUN curl -L https://raw.githubusercontent.com/benglazer/dotfiles/main/bootstrap.sh | bash
 
 # Set the default command to bash
 CMD ["bash"]
