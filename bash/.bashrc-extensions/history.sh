@@ -20,4 +20,4 @@ HISTTIMEFORMAT='%F %T '
 shopt -s cmdhist
 
 # Store history immediately after each command; don't wait for end-of-session
-#PROMPT_COMMAND="history -a;$PROMPT_COMMAND"
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+;$PROMPT_COMMAND}"

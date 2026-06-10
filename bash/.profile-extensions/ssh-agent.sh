@@ -6,7 +6,7 @@ SSH_ENV="${HOME}/.ssh/ssh-agent-env"
 
 function start_agent {
     echo -n "Initializing new SSH agent... "
-    mkdir -p -m0700 "${HOME}/.ssh"
+    mkdir -p -m 0700 "${HOME}/.ssh"
     /usr/bin/ssh-agent | sed '/^echo/d' > "${SSH_ENV}"
     echo succeeded
     chmod 600 "${SSH_ENV}"
@@ -17,7 +17,7 @@ function start_agent {
 # Source SSH settings, if applicable
 if [[ -f "${SSH_ENV}" ]]; then
     source "${SSH_ENV}"
-    pgrep ssh-agent | grep "${SSH_AGENT_PID}" > /dev/null && echo "Using ssh-agent that's already running" || start_agent
+    pgrep ssh-agent | grep "${SSH_AGENT_PID}" > /dev/null || start_agent
 else
     start_agent
 fi

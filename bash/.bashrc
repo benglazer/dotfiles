@@ -1,5 +1,4 @@
 # Executed by bash for non-login shells.
-echo Running .bashrc
 
 # If not running interactively, don't do anything
 case $- in
@@ -21,7 +20,8 @@ if command -v shopt > /dev/null; then
 
     # If set, the pattern "**" used in a pathname expansion context will
     # match all files and zero or more directories and subdirectories.
-    shopt -s globstar
+    # (Unavailable in macOS's bash 3.2; ignore the failure there.)
+    shopt -s globstar 2> /dev/null
 
     # Enable programmable completion features (you don't need to enable
     # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
@@ -34,3 +34,4 @@ if command -v shopt > /dev/null; then
       fi
     fi
 fi
+

@@ -16,7 +16,6 @@ alias lh='ll -h'
 alias l='ls'
 alias mv='mv -i'
 alias mkdir='mkdir -p'
-alias find='find .'
 
 # cd
 alias ..="cd .."
@@ -77,10 +76,12 @@ fi
 
 # docker
 if command -v docker > /dev/null; then
+    if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+        # only Linux needs root for the docker CLI
+        alias docker='sudo docker'
+    fi
     alias d='docker'
-    alias dc='sudo docker-compose'
-    alias docker='sudo docker'
-    alias docker-compose='dc'
+    alias dc='docker compose'
     alias docker-ip='docker inspect -f '\''{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'\'''
 fi
 
@@ -104,4 +105,6 @@ alias timer='echo "Timer started. Stop with Ctrl-D." && date && time cat && date
 alias hfreq='cut -f1 -d" " ~/.bash_history | sort | uniq -c | sort -nr | head -n 30'  # show 30 most commonly used commands from history
 alias flushdns='sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
 
-. ~/.bash_aliases-fabricatum
+if [ -f ~/.bash_aliases-fabricatum ]; then
+    . ~/.bash_aliases-fabricatum
+fi
