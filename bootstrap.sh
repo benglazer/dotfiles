@@ -29,7 +29,12 @@ install_dependencies() {
         echo "Installing homebrew."
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
         echo "Activating homebrew."
-        eval "$(/opt/homebrew/bin/brew shellenv)"
+        # Apple Silicon installs to /opt/homebrew; Intel to /usr/local
+        if [ -x /opt/homebrew/bin/brew ]; then
+            eval "$(/opt/homebrew/bin/brew shellenv)"
+        else
+            eval "$(/usr/local/bin/brew shellenv)"
+        fi
         echo "Installing minimal dependencies."
         brew install git stow
     else
@@ -53,11 +58,11 @@ backup_existing_dotfiles() {
     for dotfile_group in "${STOW_TARGETS[@]}" ; do
         cd "${dotfile_group}" || return
         find . -type f -exec sh -c '
-            if [ -f "${HOME}/$1" ] ; then
-                mkdir -pv "$(dirname "$2/${dotfile_group}/$1")"
+            if [ -f "${HOME}/$1" ] && [ ! -L "${HOME}/$1" ] ; then
+                mkdir -pv "$(dirname "$2/$3/$1")"
                 mv -iv "${HOME}/$1" \
-                      "$2/${dotfile_group}/$1"
-            fi' shell {} "${DOTFILES_BACKUP}" \;
+                      "$2/$3/$1"
+            fi' shell {} "${DOTFILES_BACKUP}" "${dotfile_group}" \;
         cd .. || return
     done
 }
@@ -71,7 +76,7 @@ install_dotfiles() {
 install_default_packages() {
     echo "Installing default packages."
     if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-        sudo xargs -a "${DOTFILES_DIR}/installers/apt-install.txt" sudo DEBIAN_FRONTEND=noninteractive apt-get install -y
+        xargs -a "${DOTFILES_DIR}/installers/apt-install.txt" sudo DEBIAN_FRONTEND=noninteractive apt-get install -y
     elif [[ "$OSTYPE" == "darwin"* ]]; then
         brew bundle --file="${DOTFILES_DIR}/installers/Brewfile"
     fi
