@@ -1,0 +1,4 @@
+# These scripts source files that only exist at runtime and outside the repo
+# (e.g. /etc/os-release, nvm.sh, ~/.local/bin/env), so shellcheck cannot follow
+# them. SC1091 just reports that it skipped them; it adds no value here.
+disable=SC1091
