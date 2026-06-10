@@ -3,7 +3,7 @@ set -euo pipefail
 IFS=$'\n\t'
 
 if ! command -v uv &> /dev/null; then
-    echo "uv could not be found. Installing..."
+    echo "Installing uv..."
     if [[ "$OSTYPE" == "linux-gnu"* ]]; then
         # Pre-set to avoid interactive prompt from tzdata apt package
         sudo ln -fs /usr/share/zoneinfo/US/Central /etc/localtime
@@ -20,7 +20,9 @@ if ! command -v uv &> /dev/null; then
     fi
 fi
 
-# Install the latest python version globally
+# Activate python environment
 source "${HOME}/.local/bin/env"
 source "${HOME}/.profile-extensions/python.sh"
+
+# Install the latest python version globally
 ensure_latest_python_default
