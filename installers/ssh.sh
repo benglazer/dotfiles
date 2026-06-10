@@ -1,4 +1,6 @@
 #!/bin/bash
+set -euo pipefail
+IFS=$'\n\t'
 
 # Ensure .ssh directory exists with correct permissions
 mkdir -p -m0700 "${HOME}/.ssh"

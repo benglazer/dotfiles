@@ -1,4 +1,6 @@
 #!/bin/bash
+set -euo pipefail
+IFS=$'\n\t'
 
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
   # via https://docs.docker.com/engine/install/ubuntu/
