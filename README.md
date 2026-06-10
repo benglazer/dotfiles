@@ -20,6 +20,7 @@ dotfiles/
 ├── installers/  # optional per-tool installers, Brewfile, apt package list
 ├── bootstrap.sh # one-shot machine setup: deps, stow, default packages
 ├── Dockerfile*  # Ubuntu images for testing the bootstrap
+├── Makefile     # build / test / lint / fmt shortcuts (see below)
 └── README.md
 ```
 
@@ -41,14 +42,21 @@ Avoid one-off installer scripts, manually downloaded packages, or convenience sc
 
 ## Testing in Docker
 
-To build the Docker image:
+Common workflows are wrapped in a `Makefile`. Run `make` (or `make help`) to
+list every target.
 
-    docker build -t dotfiles-test .
+| Command | What it does |
+| --- | --- |
+| `make build` | Build the test image from the local working copy |
+| `make test` | Build, then verify the stow symlinks landed |
+| `make run` | Open an interactive shell in the image |
+| `make shell` | Open an interactive *login* shell |
+| `make lint` | `shellcheck` all shell scripts (via Docker) |
+| `make fmt` | Format all shell scripts in place (`shfmt -w`) |
+| `make check` | `lint` + format check + `test` |
+| `make clean` | Remove the built images |
 
-To run the Docker image:
-
-    docker run -it --rm dotfiles-test
-
-To run the Docker image as a login shell:
-
-    docker run -it --rm dotfiles-test bash --login
+`make build-remote` / `make test-remote` exercise the published `bootstrap.sh`
+from `main` (via `Dockerfile-remote`, always `--no-cache`) instead of the local
+copy. `lint` and `fmt` run inside throwaway containers, so they need no host
+tooling.
