@@ -108,3 +108,7 @@ alias flushdns='sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
 if [ -f ~/.bash_aliases-fabricatum ]; then
     . ~/.bash_aliases-fabricatum
 fi
+
+if [ -f ~/.bash_aliases-homelab ]; then
+    . ~/.bash_aliases-homelab
+fi

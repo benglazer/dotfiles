@@ -1,0 +1,7 @@
+TMUX_HOSTS=(cunning sly)
+
+# create a bash/zsh alias for each tmuxable host
+for hostname in ${TMUX_HOSTS}
+do
+    alias $hostname="ssh -t $hostname 'tmux -CC attach || tmux -CC'"
+done
