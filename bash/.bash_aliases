@@ -102,7 +102,12 @@ fi
 # fancy one-liners
 alias webserver='python3 -m http.server'
 alias timer='echo "Timer started. Stop with Ctrl-D." && date && time cat && date'  # stopwatch
-alias hfreq='cut -f1 -d" " ~/.bash_history | sort | uniq -c | sort -nr | head -n 30'  # show 30 most commonly used commands from history
+# show 30 most commonly used commands from history
+if [ -n "$ZSH_VERSION" ]; then
+    alias hfreq='sed -E "s/^: [0-9]+:[0-9]+;//" "${HISTFILE:-$HOME/.zsh_history}" | sort | uniq -c | sort -nr | head -n 30'
+else
+    alias hfreq='cut -f1 -d" " ~/.bash_history | sort | uniq -c | sort -nr | head -n 30'
+fi
 alias flushdns='sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
 
 if [ -f ~/.bash_aliases-fabricatum ]; then
