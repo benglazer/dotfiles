@@ -34,9 +34,14 @@ run:  ## Interactive shell in the built image
 shell:  ## Interactive *login* shell (sources .profile/.zprofile)
 	docker run -it --rm $(IMAGE) bash --login
 
-lint:  ## shellcheck all shell scripts (runs in Docker, no host install)
+# The bash/ rc files have no shebangs, so tell shellcheck their dialect with
+# -s bash (every shebanged script here is bash too). shellcheck can't parse
+# zsh, so the zsh/ files get a zsh -n syntax check instead.
+lint:  ## shellcheck bash scripts, zsh -n zsh files (runs in Docker, no host install)
 	docker run --rm -v "$(PWD):/mnt" -w /mnt koalaman/shellcheck:stable \
-		bootstrap.sh installers/*.sh
+		-s bash bootstrap.sh installers/*.sh $(shell find bash -type f)
+	docker run --rm -v "$(PWD):/mnt" -w /mnt zshusers/zsh \
+		zsh -c 'for f in $(shell find zsh -type f); do zsh -n "$$f" || exit 1; done; echo "zsh syntax OK"'
 
 fmt:  ## Format all shell scripts in place (shfmt -w)
 	docker run --rm -v "$(PWD):/mnt" -w /mnt mvdan/shfmt -w bootstrap.sh installers

@@ -1,4 +1,6 @@
 # These scripts source files that only exist at runtime and outside the repo
 # (e.g. /etc/os-release, nvm.sh, ~/.local/bin/env), so shellcheck cannot follow
-# them. SC1091 just reports that it skipped them; it adds no value here.
+# them. SC1091/SC1090 just report that it skipped them (for constant and
+# non-constant paths respectively); they add no value here.
 disable=SC1091
+disable=SC1090

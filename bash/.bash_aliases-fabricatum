@@ -1,9 +1,11 @@
 # Fabricatum Issues
-alias {issues,i}="makli -C ${HOME}/dev/fabricatum/issues cli --human"
-alias ready="issues search --ready"
-alias issuesweb="makli -C ${HOME}/dev/fabricatum/issues/ web"
+# shellcheck disable=SC2139  # brace expansion in the alias name is deliberate
+alias {issues,i}='makli -C ${HOME}/dev/fabricatum/issues cli --human'
+alias ready='issues search --ready'
+alias issuesweb='makli -C ${HOME}/dev/fabricatum/issues/ web'
 
 # Fabricatum Workforce
-alias {workforce,wf}="makli -C ${HOME}/dev/fabricatum/workforce/ cli"
-alias slackbot="makli -C ${HOME}/dev/fabricatum/workforce/ slack"
+# shellcheck disable=SC2139  # brace expansion in the alias name is deliberate
+alias {workforce,wf}='makli -C ${HOME}/dev/fabricatum/workforce/ cli'
+alias slackbot='makli -C ${HOME}/dev/fabricatum/workforce/ slack'
 

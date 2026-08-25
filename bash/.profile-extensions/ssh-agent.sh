@@ -6,6 +6,7 @@ SSH_ENV="${HOME}/.ssh/ssh-agent-env"
 
 function start_agent {
     echo -n "Initializing new SSH agent... "
+    # shellcheck disable=SC2174  # $HOME always exists, so -m applies to .ssh, the only dir created
     mkdir -p -m 0700 "${HOME}/.ssh"
     /usr/bin/ssh-agent | sed '/^echo/d' > "${SSH_ENV}"
     echo succeeded
