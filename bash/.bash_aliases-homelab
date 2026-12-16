@@ -1,8 +1,18 @@
 TMUX_HOSTS=(cunning sly)
+SSH_HOSTS=(wisdom eduvault nasty)
 
-# create a bash/zsh alias for each tmuxable host
+# Create a bash/zsh alias for each tmuxable host
 for hostname in "${TMUX_HOSTS[@]}"
 do
     # shellcheck disable=SC2139  # expanding $hostname at definition is the point
     alias "$hostname"="ssh -t $hostname 'tmux -CC attach || tmux -CC'"
+done
+
+# Create a bash/zsh alias for each sshable host
+for hostname in ${SSH_HOSTS[@]}
+do
+    alias $hostname="ssh $hostname"
+    if [[ "$hostname" == "wisdom" ]]; then
+        alias $hostname="ssh -p455 $hostname"
+    fi
 done
